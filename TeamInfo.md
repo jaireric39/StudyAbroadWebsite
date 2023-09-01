@@ -1,10 +1,10 @@
-# team113-mangotango
+# team104-mangotango
 
 ## Basic Information
 
 |   Info      |        Description     |
 | ----------- | ---------------------- |
-| TeamID      |        Team-113        |
+| TeamID      |        Team-104        |
 | TeamName    |        mangotango      |
 | Captain     |   Trisha Murali        |
 | Captain     |   tmurali2@illinois.edu|
