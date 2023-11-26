@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Abroad Resources</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">Study Abroad Platform</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="/faculty_profiles">Faculty Profiles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/study_abroad_resources">Study Abroad Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Study Abroad Programs</h1>
+        <p>Find resources and information about study abroad programs here.</p>
+        <div class="row">
+            {% for program in programs %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ program.ProgramName }}</h5>
+                            <p class="card-text">Country: {{ program.Country }}</p>
+                            <p class="card-text">University: {{ program.University }}</p>
+                            <p class="card-text">Term: {{ program.Term }}</p>
+                            <p class="card-text">Dates: {{ program.StartDate }} - {{ program.EndDate }}</p>
+                            <!-- Other program details -->
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>
