@@ -14,6 +14,8 @@ const programsRoutes = require('./routes/programs');
 const blogsRoutes = require('./routes/blogs');
 const commentsRoutes = require('./routes/comments');
 const hashtagsRoutes = require('./routes/hashtag');
+const searchRoutes = require('./routes/search');
+const enrollmentsRoutes = require('./routes/enrollments');
 
 // Use routes
 app.use('/api/profiles', profilesRoutes);
@@ -21,6 +23,8 @@ app.use('/api/programs', programsRoutes);
 app.use('/api/blogs', blogsRoutes);
 app.use('/api/comments', commentsRoutes);
 app.use('/api/hashtag', hashtagsRoutes);
+app.use('/api/search', searchRoutes);
+app.use('/api/enrollments', enrollmentsRoutes);
 
 // Basic route for testing
 app.get('/', (req, res) => {

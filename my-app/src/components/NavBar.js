@@ -1,32 +1,28 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SearchBar from './SearchBar';
 
 function NavBar() {
-    const navStyle = {
-        listStyleType: 'none',
-        margin: 0,
-        padding: 0,
-        overflow: 'hidden',
-        backgroundColor: '#333',
-    };
-
-    const linkStyle = {
-        float: 'left',
-        display: 'block',
-        color: 'white',
-        textAlign: 'center',
-        padding: '14px 16px',
-        textDecoration: 'none',
-    };
-
     return (
-        <nav>
-            <ul style={navStyle}>
-                <li style={linkStyle}><Link to="/" style={linkStyle}>Home</Link></li>
-                <li style={linkStyle}><Link to="/profiles" style={linkStyle}>Profiles</Link></li>
-                <li style={linkStyle}><Link to="/programs" style={linkStyle}>Programs</Link></li>
-                <li style={linkStyle}><Link to="/blog" style={linkStyle}>Blog</Link></li>
-            </ul>
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+            <Link className="navbar-brand" to="/">Study Abroad Platform</Link>
+            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span className="navbar-toggler-icon"></span>
+            </button>
+            <div className="collapse navbar-collapse" id="navbarNav">
+                <ul className="navbar-nav mr-auto">
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/profiles">Profiles</Link>
+                    </li>
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/programs">Programs</Link>
+                    </li>
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/blog">Blog</Link>
+                    </li>
+                </ul>
+                <SearchBar />
+            </div>
         </nav>
     );
 }
