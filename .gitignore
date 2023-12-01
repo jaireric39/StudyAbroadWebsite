@@ -1,0 +1,27 @@
+# Dependencies
+/node_modules
+/my-express-app/node_modules
+/my-app/node_modules
+
+# Env files
+.env
+/my-express-app/.env
+/my-app/.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build
+/my-app/build
+/my-app/dist
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
