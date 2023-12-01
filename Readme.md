@@ -14,7 +14,7 @@ node app.js
 ```
 - Then launch the Front-end (React Application) in the root of the `my-app` directory.
 ```
-npm start
+set PORT=3001 && npm start
 ```
 
 # How to test the application
