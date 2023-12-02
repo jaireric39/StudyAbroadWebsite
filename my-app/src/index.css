@@ -11,3 +11,30 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.search-results-overlay {
+  position: absolute;
+  top: 100%; /* Positioned right below the search bar */
+  left: 0;
+  right: 0;
+  z-index: 1000; /* Ensure it's above other content */
+  background-color: white; /* Or any other background */
+  border: 1px solid #ddd; /* Optional border */
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); /* Optional shadow for better visibility */
+}
+
+.search-results {
+  padding: 10px;
+}
+
+.show-more {
+  color: blue;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.show-more:hover {
+  color: #0056b3; /* A slightly different shade of blue */
+  text-decoration: underline;
+}
