@@ -51,3 +51,17 @@ exports.getBlogById = (req, res) => {
         });
     });
 };
+
+exports.updateBlog = (req, res) => {
+    const blogId = req.params.id;
+    const { BlogContent } = req.body;
+
+    const query = 'UPDATE Blog SET BlogContent = ?, LastEdited = CURRENT_TIMESTAMP WHERE BlogId = ?';
+    db.query(query, [BlogContent, blogId], (error, results) => {
+        if (error) {
+            res.status(500).json({ status: "failure", reason: error.message });
+        } else {
+            res.status(200).json({ status: "success", message: "Blog updated successfully" });
+        }
+    });
+};
