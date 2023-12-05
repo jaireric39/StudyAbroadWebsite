@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import ProgramCard from '../components/ProgramCard';
 import Pagination from '../components/Pagination';
@@ -23,6 +24,7 @@ function ProgramsPage() {
         <div>
             <NavBar />
             <h1 className="text-center my-4">Study Abroad Programs</h1>
+            <Link to={`/addprograms`}>Add Program</Link>
             <div className="container">
                 <div className="row">
                     {programs.map(program => (
