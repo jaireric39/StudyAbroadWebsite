@@ -4,7 +4,7 @@ const router = express.Router();
 
 router.get('/', programsController.getAllPrograms);
 
-//router.get('/', programsController.getMaxId);
+router.delete('/:id', programsController.deleteProgram);
 
 router.post('/', programsController.createProgram);
 

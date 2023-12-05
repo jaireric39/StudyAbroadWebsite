@@ -48,16 +48,15 @@ exports.createProgram = (req, res) => {
     });
 };
 
-/*
-exports.getMaxId = (req, res) => {
-    const query = 'SELECT MAX(ProgramId) FROM Program';
+exports.deleteProgram = (req, res) => {
+    const programId = req.params.id;
 
-    db.query(query, (error, results) =>  {
+    const query = 'DELETE FROM Program WHERE ProgramId = ?';
+    db.query(query, [programId], (error, results) => {
         if (error) {
             res.status(500).json({ status: "failure", reason: error.message });
         } else {
-            res.status(201).json({ status: "success", data: req.body });
+            res.status(200).json({ status: "success", message: "Program deleted successfully" });
         }
-        res.json({ results });
     });
-}*/
+};
