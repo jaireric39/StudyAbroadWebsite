@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import Comment from '../components/Comment';
+import DeleteBlogButton from '../components/DeleteBlogButton';
 
 function SingleBlogPage() {
     const [blog, setBlog] = useState(null);
@@ -34,6 +35,7 @@ function SingleBlogPage() {
                         </div>
                     </div>
                 )}
+                <DeleteBlogButton blogId ={id}/>
                 <h3>Comments</h3>
                 {comments.map(comment => (
                     <Comment key={comment.CommentId} comment={comment} />
