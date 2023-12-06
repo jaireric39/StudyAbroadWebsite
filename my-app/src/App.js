@@ -7,7 +7,9 @@ import BlogPage from './pages/BlogPage';
 import SingleBlogPage from './pages/SingleBlogPage';
 import AddProgramsPage from './pages/AddProgramsPage';
 import AddBlogPage from './pages/AddBlogPage';
+import CreateProfilePage from './pages/CreateProfilePage';
 import LoginPage from './pages/Login';
+import AccountPage from './pages/Account';
 
 function App() {
     return (
@@ -15,12 +17,14 @@ function App() {
             <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
+                <Route path="/create-account" element={<CreateProfilePage />} />
                 <Route path="/profiles" element={<ProfilesPage />} />
                 <Route path="/programs" element={<ProgramsPage />} />
                 <Route path="/addprograms" element={<AddProgramsPage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/addblog" element={<AddBlogPage />} />
                 <Route path="/blog/:id" element={<SingleBlogPage />} />
+                <Route path="/account" element={<AccountPage/>} />
                 {/* Add more routes as needed  */}
             </Routes>
         </Router>

@@ -24,3 +24,26 @@ exports.getAllProfiles = (req, res) => {
         });
     });
 };
+
+exports.createProfile = (req, res) => {
+    const { last, first, role, dept, courses, contact, interest, email, pass } = req.body;
+
+    db.query('SELECT MAX(UserId) FROM Profile', (error, results) =>  {
+        if (error) {
+            res.status(500).json({ status: "failure", reason: error.message });
+            return;
+        } 
+
+        const uId = Object.values(results[0])[0] + 1;
+
+        const query = 'INSERT INTO Profile (UserId, LastName, FirstName, Role, Department, Courses, Contact, InterestArea, Email, Password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+        
+        db.query(query, [uId, 1, last, first, role, dept, courses, contact, interest, email, pass ], (error, results) => {
+            if (error) {
+                res.status(500).json({ status: "failure", reason: error.message });
+            } else {
+                res.status(201).json({ status: "success", data: req.body });
+            }
+        });
+    });
+};
