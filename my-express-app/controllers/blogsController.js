@@ -93,6 +93,7 @@ exports.deleteBlog = (req, res) => {
     const blogId = req.params.id;
 
     const prequery = 'DELETE FROM Comment WHERE BlogId = ?';
+    const prequery2 = 'DELETE FROM HashTypes WHERE BlogId = ?';
 
     db.query(prequery, [blogId], (error, results) => {
         if (error) {
@@ -101,13 +102,21 @@ exports.deleteBlog = (req, res) => {
             console.log("success")
         }
 
-        const query = 'DELETE FROM Blog WHERE BlogId = ?';
-        db.query(query, [blogId], (error, results) => {
+        db.query(prequery2, [blogId], (error, results) => {
             if (error) {
-                res.status(500).json({ status: "failure", reason: error.message });
+                console.log(error)
             } else {
-                res.status(200).json({ status: "success", message: "Program deleted successfully" });
+                console.log("success")
             }
+
+            const query = 'DELETE FROM Blog WHERE BlogId = ?';
+            db.query(query, [blogId], (error, results) => {
+                if (error) {
+                    res.status(500).json({ status: "failure", reason: error.message });
+                } else {
+                    res.status(200).json({ status: "success", message: "Program deleted successfully" });
+                }
+            });
         });
     });
 };
