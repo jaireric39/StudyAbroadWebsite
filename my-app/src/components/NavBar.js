@@ -30,9 +30,9 @@ function NavBar() {
                 </ul>
                 <SearchBar />
                 {/* <Link className="nav-link" to="/account">My Account</Link> */}
-                <Link to="/account" className="btn btn-secondary" style={{ background: 'none', border: 'none' }}>
+                {/* <Link to="/account" className="btn btn-secondary" style={{ background: 'none', border: 'none' }}>
                     <FontAwesomeIcon icon={faUser} style={{ marginLeft: '10px' }} />
-                </Link>
+                </Link> */}
             </div>
         </nav>
     );

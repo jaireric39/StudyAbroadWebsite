@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 function ProfileCard({ profile }) {
     return (
@@ -11,6 +12,7 @@ function ProfileCard({ profile }) {
                 <p className="card-text">Courses: {profile.Courses}</p>
                 <p className="card-text">Interests: {profile.InterestArea}</p>
                 <p className="card-text">Contact: {profile.Contact}</p>
+                <Link to={`/profiles/${profile.UserId}`}>Read More</Link>
             </div>
         </div>
     );

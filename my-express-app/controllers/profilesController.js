@@ -25,6 +25,18 @@ exports.getAllProfiles = (req, res) => {
     });
 };
 
+exports.getProfileById = (req, res) => {
+    const userId = req.params.id;
+
+    db.query('SELECT * FROM Blog WHERE BlogId = ?', [blogId], (err, blogResults) => {
+        if (err) {
+            // handle error
+            return;
+        }
+    });
+};
+
+
 exports.createProfile = (req, res) => {
     console.log("hitting endpoint");
     const { email, password, lastName, firstName, role, department, courses, contact, interestArea } = req.body;
