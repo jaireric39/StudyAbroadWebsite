@@ -25,7 +25,7 @@ function App() {
                 <Route path="/addblog" element={<AddBlogPage />} />
                 <Route path="/blog/:id" element={<SingleBlogPage />} />
                 <Route path="/account" element={<AccountPage/>} />
-                {/* Add more routes as needed  */}
+                {/* add more routes as needed  */}
             </Routes>
         </Router>
     );

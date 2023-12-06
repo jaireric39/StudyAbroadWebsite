@@ -4,13 +4,13 @@ import { Link } from 'react-router-dom';
 
 
 function LoginPage() {
-    const [email, setEmail] = useState('');
+    const [userid, setuserid] = useState('');
     const [password, setPassword] = useState('');
     const [isNewAccount, setIsNewAccount] = useState(false);
 
     const handleLogin = () => {
             // login logic
-            console.log(`Logging in with email: ${email} and password: ${password}`);
+            console.log(`Logging in with user id: ${userid} and password: ${password}`);
             // logic to send data to your server for authentication!!
     };
 
@@ -23,13 +23,13 @@ function LoginPage() {
             <div className="container">
                 <form>
                     <div className="mb-3">
-                        <label htmlFor="email" className="form-label">Email</label>
+                        <label htmlFor="userid" className="form-label">User Id</label>
                         <input
                             type="text"
                             className="form-control"
-                            id="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            id="userid"
+                            value={userid}
+                            onChange={(e) => setuserid(e.target.value)}
                         />
                     </div>
                     <div className="mb-3">
