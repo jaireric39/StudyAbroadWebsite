@@ -14,7 +14,7 @@ exports.getAllBlogs = (req, res) => {
 
         const totalBlogs = countResults[0].count;
 
-        db.query('SELECT * FROM Blog LIMIT ?, ?', [offset, limit], (err, blogs) => {
+        db.query('SELECT * FROM Blog ORDER BY BlogId DESC LIMIT ?, ?', [offset, limit], (err, blogs) => {
             if (err) {
                 console.error(err);
                 res.status(500).send('Server error');
@@ -62,6 +62,42 @@ exports.updateBlog = (req, res) => {
             res.status(500).json({ status: "failure", reason: error.message });
         } else {
             res.status(200).json({ status: "success", message: "Blog updated successfully" });
+        }
+    });
+};
+
+exports.createBlog = (req, res) => {
+    const { title, interest, country, date, content } = req.body;
+
+    db.query('SELECT MAX(BlogId) FROM Blog', (error, results) =>  {
+        if (error) {
+            res.status(500).json({ status: "failure", reason: error.message });
+            return;
+        } 
+
+        const bId = Object.values(results[0])[0] + 1;
+
+        const query = 'INSERT INTO Blog (BlogId, UserId, BlogTitle, BlogContent, InterestArea, Country, DateTime) VALUES (?, ?, ?, ?, ?, ?, ?)';
+        
+        db.query(query, [bId, 1, title, content, interest, country, date ], (error, results) => {
+            if (error) {
+                res.status(500).json({ status: "failure", reason: error.message });
+            } else {
+                res.status(201).json({ status: "success", data: req.body });
+            }
+        });
+    });
+};
+
+exports.deleteBlog = (req, res) => {
+    const blogId = req.params.id;
+
+    const query = 'DELETE FROM Blog WHERE BlogId = ?';
+    db.query(query, [blogId], (error, results) => {
+        if (error) {
+            res.status(500).json({ status: "failure", reason: error.message });
+        } else {
+            res.status(200).json({ status: "success", message: "Program deleted successfully" });
         }
     });
 };

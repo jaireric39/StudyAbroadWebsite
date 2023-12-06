@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import BlogCard from '../components/BlogCard';
 import Pagination from '../components/Pagination';
@@ -23,6 +24,7 @@ function BlogPage() {
         <div>
             <NavBar />
             <h1 className="text-center my-4">Blog</h1>
+            <Link to={`/addblog`}>Add Blog Post</Link>
             <div className="container">
                 <div className="row">
                     {blogs.map(blog => (
