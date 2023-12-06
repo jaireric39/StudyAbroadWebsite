@@ -22,32 +22,40 @@ function MyForm() {
         .then(response => response.json())
         .then(data => console.log(data))
         .catch(error => console.error('Error:', error));
+        window.location.href = '/blog';
     }
 
     return (
         <div>
-            <NavBar></NavBar>
-            <br></br>
-            <form onSubmit={handleSubmit}>
-            <label>Title:</label>
-            <input type="text" name="title" value={inputs.title || ""} onChange={handleChange} />
-            <br></br>
-            <label>Interest Area:</label>
-            <input type="text" name="interest" value={inputs.interest || ""} onChange={handleChange} />
-            <br></br>  
-            <label>Country:</label>
-            <input type="text" name="country" value={inputs.country || ""} onChange={handleChange} />
-            <br></br> 
-            <label>Date:</label>
-            <input type="text" name="date" value={inputs.date || ""} onChange={handleChange} />
-            <br></br>   
-            <label>Content:</label>
-            <textarea type="text" name="content" value={inputs.content || ""} onChange={handleChange} />
-            <br></br>  
-            <input type="submit" />
-            </form>
+            <NavBar />
+            <div className="container mt-4">
+                <h2>Add Blog Post</h2>
+                <form onSubmit={handleSubmit} className="mt-3">
+                    <div className="form-group">
+                        <label htmlFor="title">Title:</label>
+                        <input type="text" className="form-control" id="title" name="title" value={inputs.title || ""} onChange={handleChange} />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="interest">Interest Area:</label>
+                        <input type="text" className="form-control" id="interest" name="interest" value={inputs.interest || ""} onChange={handleChange} />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="country">Country:</label>
+                        <input type="text" className="form-control" id="country" name="country" value={inputs.country || ""} onChange={handleChange} />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="date">Date:</label>
+                        <input type="date" className="form-control" id="date" name="date" value={inputs.date || ""} onChange={handleChange} />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="content">Content:</label>
+                        <textarea className="form-control" id="content" name="content" value={inputs.content || ""} onChange={handleChange}></textarea>
+                    </div>
+                    <button type="submit" className="btn btn-primary">Submit</button>
+                </form>
+            </div>
         </div>
-      );
+    );
 }
 
 export default MyForm;
