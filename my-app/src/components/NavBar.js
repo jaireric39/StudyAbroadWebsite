@@ -8,8 +8,9 @@ import { faUser } from '@fortawesome/free-solid-svg-icons';
 function NavBar() {
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-            <Link className="navbar-brand" to="/">Study Abroad Platform</Link>
-            <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+            <Link className="navbar-brand" to="/">Faculty Abroad Connect</Link>
+            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span className="navbar-toggler-icon"></span>
             </button>
 
@@ -20,6 +21,12 @@ function NavBar() {
                     </li>
                     <li className="nav-item">
                         <Link className="nav-link" to="/programs">Programs</Link>
+                    </li>
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/recommendations">Recommendations</Link>
+                    </li>
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/user-engagement">User Engagement</Link>
                     </li>
                     <li className="nav-item">
                         <Link className="nav-link" to="/blog">Blog</Link>

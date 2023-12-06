@@ -11,6 +11,8 @@ import SingleProfilePage from './pages/SingleProfilePage';
 import CreateProfilePage from './pages/CreateProfilePage';
 import LoginPage from './pages/Login';
 import AccountPage from './pages/Account';
+import RecommendationsPage from './pages/RecommendationsPage';
+import UserEngagementPage from './pages/UserEngagementPage';
 
 function App() {
     return (
@@ -27,7 +29,8 @@ function App() {
                 <Route path="/blog/:id" element={<SingleBlogPage />} />
                 <Route path="/profiles/:id" element={<SingleProfilePage />} />
                 <Route path="/account" element={<AccountPage/>} />
-                {/* add more routes as needed  */}
+                <Route path="/recommendations" element={<RecommendationsPage />}/>
+                <Route path="/user-engagement" element={<UserEngagementPage />} />
             </Routes>
         </Router>
     );

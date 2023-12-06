@@ -23,9 +23,11 @@ function ProgramsPage() {
     return (
         <div>
             <NavBar />
-            <h1 className="text-center my-4">Study Abroad Programs</h1>
-            <Link to={`/addprograms`}>Add Program</Link>
-            <div className="container">
+            <div className="container my-4">
+                <h1 className="text-center mb-4">Study Abroad Programs</h1>
+                <div className="text-center mb-3">
+                    <Link to={`/addprograms`} className="btn btn-primary">Add Program</Link>
+                </div>
                 <div className="row">
                     {programs.map(program => (
                         <div key={program.ProgramId} className="col-md-4 mb-3">
@@ -33,12 +35,12 @@ function ProgramsPage() {
                         </div>
                     ))}
                 </div>
+                <Pagination 
+                    itemsPerPage={programsPerPage} 
+                    totalItems={totalPrograms} 
+                    paginate={paginate} 
+                />
             </div>
-            <Pagination 
-                itemsPerPage={programsPerPage} 
-                totalItems={totalPrograms} 
-                paginate={paginate} 
-            />
         </div>
     );
 }
