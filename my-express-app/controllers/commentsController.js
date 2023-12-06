@@ -57,3 +57,16 @@ exports.createComment = (req, res) => {
         });
     });
 };
+
+exports.deleteComment = (req, res) => {
+    const commentId = req.params.id;
+
+    const query = 'DELETE FROM Comment WHERE CommentId = ?';
+    db.query(query, [commentId], (error, results) => {
+        if (error) {
+            res.status(500).json({ status: "failure", reason: error.message });
+        } else {
+            res.status(200).json({ status: "success", message: "Comment deleted successfully" });
+        }
+    });
+};

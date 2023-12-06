@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-function Comment({ comment, onUpdate }) {
+function Comment({ comment, onUpdate, onDelete }) {
     const [editMode, setEditMode] = useState(false);
     const [editedContent, setEditedContent] = useState(comment.CommentContent);
     const showLastEdited = comment.DateTime !== comment.LastEdited;
@@ -20,7 +20,10 @@ function Comment({ comment, onUpdate }) {
             ) : (
                 <>
                     <p>{comment.CommentContent}</p>
-                    <button className="btn btn-secondary" onClick={() => setEditMode(true)}>Edit</button>
+                    <div className="comment-actions">
+                        <button className="btn btn-secondary" onClick={() => setEditMode(true)}>Edit</button>
+                        <button className="btn btn-danger" onClick={() => onDelete(comment.CommentId)} style={{ marginLeft: '10px' }}>Delete</button>
+                    </div>
                     <p>Date: {new Date(comment.DateTime).toLocaleString()}</p>
                     {showLastEdited && <p>Last Edited: {new Date(comment.LastEdited).toLocaleString()}</p>}
                 </>

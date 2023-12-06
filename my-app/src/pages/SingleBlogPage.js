@@ -70,6 +70,19 @@ function SingleBlogPage() {
         .catch(error => console.error('Error:', error));
     };
 
+    const deleteComment = (commentId) => {
+        fetch(`/api/comments/${commentId}`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Remove the comment from the comments array
+            setComments(comments.filter(comment => comment.CommentId !== commentId));
+        })
+        .catch(error => console.error('Error:', error));
+    };
+
     return (
         <div>
             <NavBar />
@@ -87,8 +100,8 @@ function SingleBlogPage() {
                 )}
                 <h3>Comments</h3>
                 {comments.map(comment => (
-                    <div className="border rounded">
-                        <Comment key={comment.CommentId} comment={comment} onUpdate={updateComment} />
+                    <div className="border rounded" key={comment.CommentId}>
+                        <Comment comment={comment} onUpdate={updateComment} onDelete={deleteComment} />
                     </div>
                 ))}
                 <div className="add-comment-section">
