@@ -4,38 +4,14 @@ import { Link } from 'react-router-dom';
 
 
 function LoginPage() {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    // const [firstName, setFirstName] = useState('');
-    // const [lastName, setLastName] = useState('');
-    // const [role, setRole] = useState('');
-    // const [department, setDepartment] = useState('');
-    // const [courses, setCourses] = useState('');
-    // const [phoneNumber, setPhoneNumber] = useState('');
-    // const [interestArea, setInterestArea] = useState('');
-    // const [email, setEmail] = useState('');
     const [isNewAccount, setIsNewAccount] = useState(false);
 
     const handleLogin = () => {
-        // Login logic
-
-        // if (isNewAccount) {
-        //     // new account creation
-        //     console.log(`Creating new account with the following details:
-        //         Username: ${username}
-        //         Password: ${password}
-        //         First Name: ${firstName}
-        //         Last Name: ${lastName}
-        //         Role: ${role}
-        //         Department: ${department}
-        //         Courses: ${courses}
-        //         Phone Number: ${phoneNumber}
-        //         Interest Area: ${interestArea}
-        //         Email: ${email}`);
-        // } else {
-            // existing user login
-            console.log(`Logging in with username: ${username} and password: ${password}`);
-    // }        // logic to send data to your server for authentication!!
+            // login logic
+            console.log(`Logging in with email: ${email} and password: ${password}`);
+            // logic to send data to your server for authentication!!
     };
 
     return (
@@ -47,13 +23,13 @@ function LoginPage() {
             <div className="container">
                 <form>
                     <div className="mb-3">
-                        <label htmlFor="username" className="form-label">Username</label>
+                        <label htmlFor="email" className="form-label">Email</label>
                         <input
                             type="text"
                             className="form-control"
-                            id="username"
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
+                            id="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
                         />
                     </div>
                     <div className="mb-3">
