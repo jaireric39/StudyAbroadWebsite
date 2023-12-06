@@ -23,9 +23,11 @@ function BlogPage() {
     return (
         <div>
             <NavBar />
-            <h1 className="text-center my-4">Blog</h1>
-            <Link to={`/addblog`}>Add Blog Post</Link>
-            <div className="container">
+            <div className="container my-4">
+                <h1 className="text-center mb-4">Blog</h1>
+                <div className="text-center mb-3">
+                    <Link to={`/addblog`} className="btn btn-primary">Add Blog Post</Link>
+                </div>
                 <div className="row">
                     {blogs.map(blog => (
                         <div key={blog.BlogId} className="col-md-4 mb-3">
@@ -33,12 +35,12 @@ function BlogPage() {
                         </div>
                     ))}
                 </div>
+                <Pagination 
+                    itemsPerPage={blogsPerPage} 
+                    totalItems={totalBlogs} 
+                    paginate={paginate} 
+                />
             </div>
-            <Pagination 
-                itemsPerPage={blogsPerPage} 
-                totalItems={totalBlogs} 
-                paginate={paginate} 
-            />
         </div>
     );
 }

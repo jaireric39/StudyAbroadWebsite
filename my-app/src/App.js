@@ -8,6 +8,8 @@ import SingleBlogPage from './pages/SingleBlogPage';
 import AddProgramsPage from './pages/AddProgramsPage';
 import AddBlogPage from './pages/AddBlogPage';
 import LoginPage from './pages/Login';
+import RecommendationsPage from './pages/RecommendationsPage';
+import UserEngagementPage from './pages/UserEngagementPage';
 
 function App() {
     return (
@@ -21,7 +23,8 @@ function App() {
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/addblog" element={<AddBlogPage />} />
                 <Route path="/blog/:id" element={<SingleBlogPage />} />
-                {/* Add more routes as needed  */}
+                <Route path="/recommendations" element={<RecommendationsPage />}/>
+                <Route path="/user-engagement" element={<UserEngagementPage />} />
             </Routes>
         </Router>
     );
