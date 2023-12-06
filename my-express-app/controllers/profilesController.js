@@ -24,3 +24,73 @@ exports.getAllProfiles = (req, res) => {
         });
     });
 };
+
+exports.getProfileById = (req, res) => {
+    const userId = req.params.id;
+
+    db.query('SELECT * FROM Profile WHERE UserId = ?', [userId], (err, profileResults) => {
+        if (err) {
+            // handle error
+            return;
+        }
+        res.json({ profile: profileResults[0]});
+    });
+};
+
+
+exports.createProfile = (req, res) => {
+    console.log("hitting endpoint");
+    const { email, password, lastName, firstName, role, department, courses, contact, interestArea } = req.body;
+
+
+    db.query('SELECT MAX(UserId) FROM Profile', (error, results) =>  {
+        if (error) {
+            res.status(500).json({ status: "failure", reason: error.message });
+            return;
+        } 
+
+        const uId = Object.values(results[0])[0] + 1;
+
+        const query = 'INSERT INTO Profile (UserId, Email, Password, LastName, FirstName, Role, Department, Courses, Contact, InterestArea) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+        
+        db.query(query, [uId, email, password, lastName, firstName, role, department, courses, contact, interestArea ], (error, results) => {
+            if (error) {
+                res.status(500).json({ status: "failure", reason: error.message });
+            } else {
+                res.status(201).json({ status: "success", data: req.body });
+            }
+        });
+    });
+};
+
+exports.updateProfile = (req, res) => {
+    console.log("hitting update endpoint");
+    const userId = req.params.id;
+    console.log(userId);
+    const { email, password, lastName, firstName, role, department, courses, contact, interestArea } = req.body;
+    console.log(email);
+
+    const query =
+        'UPDATE Profile SET Email=?, Password=?, LastName=?, FirstName=?, Role=?, Department=?, Courses=?, Contact=?, InterestArea=? WHERE UserId = ?';
+
+        db.query(query, [email, password, lastName, firstName, role, department, courses, contact, interestArea, userId], (error, results) => {
+            if (error) {
+                res.status(500).json({ status: "failure", reason: error.message });
+            } else {
+                res.status(201).json({ status: "success", data: req.body });
+            }
+        });
+};
+
+        // db.query(
+        //     query,
+        //     [email, password, lastName, firstName, role, department, courses, contact, interestArea, userId],
+        //     (error, results) => {
+        //         if (error) {
+        //             console.log("WHY");
+        //             res.status(500).json({ status: 'failure', reason: error.message });
+        //         } else {
+        //             res.status(200).json({ status: 'success', message: 'Profile updated successfully' });
+        //         }
+        //     }
+        // );
