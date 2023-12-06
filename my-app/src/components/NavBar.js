@@ -12,7 +12,7 @@ function NavBar() {
             <div className="collapse navbar-collapse" id="navbarNav">
                 <ul className="navbar-nav mr-auto">
                     <li className="nav-item">
-                        <Link className="nav-link" to="/login">Login</Link>
+                        <Link className="nav-link" to="/login">Login (will be removed)</Link>
                     </li>
                     <li className="nav-item">
                         <Link className="nav-link" to="/profiles">Profiles</Link>
@@ -25,6 +25,7 @@ function NavBar() {
                     </li>
                 </ul>
                 <SearchBar />
+                <Link className="nav-link" to="/account">My Account</Link>
             </div>
         </nav>
     );
