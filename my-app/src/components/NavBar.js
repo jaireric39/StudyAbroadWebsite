@@ -16,9 +16,6 @@ function NavBar() {
             <div className="collapse navbar-collapse" id="navbarNav">
                 <ul className="navbar-nav mr-auto">
                     <li className="nav-item">
-                        <Link className="nav-link" to="/login">Login</Link>
-                    </li>
-                    <li className="nav-item">
                         <Link className="nav-link" to="/profiles">Profiles</Link>
                     </li>
                     <li className="nav-item">
@@ -27,12 +24,15 @@ function NavBar() {
                     <li className="nav-item">
                         <Link className="nav-link" to="/blog">Blog</Link>
                     </li>
+                    {/* <li className="nav-item">
+                        <Link className="nav-link" to="/create-account">Create Profile</Link>
+                    </li> */}
                 </ul>
                 <SearchBar />
-                {/* <Link className="nav-link" to="/account">My Account</Link> */}
-                {/* <Link to="/account" className="btn btn-secondary" style={{ background: 'none', border: 'none' }}>
+                {/* <Link className="nav-link" to="/account">My Account</Link>  */}
+                <Link to="/create-account" className="btn btn-secondary" style={{ background: 'none', border: 'none' }}>
                     <FontAwesomeIcon icon={faUser} style={{ marginLeft: '10px' }} />
-                </Link> */}
+                </Link>
             </div>
         </nav>
     );

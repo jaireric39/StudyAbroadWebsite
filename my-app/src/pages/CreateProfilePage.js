@@ -46,7 +46,7 @@ function CreateAccount() {
         <div>
             <NavBar />
             <div className="container">
-                <h2 className="text-center mt-4">Create Your Account</h2>
+                <h2 className="text-center mt-4">Create A Profile</h2>
                 <form onSubmit={handleSubmit} className="mt-4">
                     <div className="mb-3">
                         <label htmlFor="email" className="form-label">
@@ -187,14 +187,14 @@ function CreateAccount() {
                             Create Account
                         </button>
                     </div>
-                    <div className="mb-3 form-group">
+                    {/* <div className="mb-3 form-group">
                         <p className="text-center">
                             Already have an account?{' '}
                             <Link to="/login">
                                 Back to Login
                             </Link>
                         </p>
-                    </div>
+                    </div> */}
                 </form>
             </div>
         </div>

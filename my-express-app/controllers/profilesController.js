@@ -28,11 +28,12 @@ exports.getAllProfiles = (req, res) => {
 exports.getProfileById = (req, res) => {
     const userId = req.params.id;
 
-    db.query('SELECT * FROM Blog WHERE BlogId = ?', [blogId], (err, blogResults) => {
+    db.query('SELECT * FROM Profile WHERE UserId = ?', [userId], (err, profileResults) => {
         if (err) {
             // handle error
             return;
         }
+        res.json({ profile: profileResults[0]});
     });
 };
 
@@ -62,23 +63,8 @@ exports.createProfile = (req, res) => {
     });
 };
 
-// exports.updateProfile = (req, res) => {
-//     const userId = req.params.id;
-//     const { ProfileContent } = req.body;
-
-//     const query = 'UPDATE Profile SET ProfileContent = ?, LastEdited = CURRENT_TIMESTAMP WHERE BlogId = ?';
-//     db.query(query, [BlogContent, blogId], (error, results) => {
-//         if (error) {
-//             res.status(500).json({ status: "failure", reason: error.message });
-//         } else {
-//             res.status(200).json({ status: "success", message: "Blog updated successfully" });
-//         }
-//     });
-// };
-
-
-
 exports.updateProfile = (req, res) => {
+    console.log("hitting endpoint");
     const userId = req.params.id;
     const {
         email,
@@ -107,3 +93,17 @@ exports.updateProfile = (req, res) => {
             }
         );
 };
+
+// exports.updateBlog = (req, res) => {
+//     const blogId = req.params.id;
+//     const { BlogContent } = req.body;
+
+//     const query = 'UPDATE Blog SET BlogContent = ?, LastEdited = CURRENT_TIMESTAMP WHERE BlogId = ?';
+//     db.query(query, [BlogContent, blogId], (error, results) => {
+//         if (error) {
+//             res.status(500).json({ status: "failure", reason: error.message });
+//         } else {
+//             res.status(200).json({ status: "success", message: "Blog updated successfully" });
+//         }
+//     });
+// };

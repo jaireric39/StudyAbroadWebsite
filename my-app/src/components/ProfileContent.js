@@ -5,11 +5,11 @@ function ProfileContent({ profile }) {
         <div>
             <div className="mb-3">
                 <label>User ID:</label>
-                <div>{profile.userId}</div>
+                <div>{profile.UserId}</div>
             </div>
             <div className="mb-3">
                 <label>Email:</label>
-                <div>{profile.email}</div>
+                <div>{profile.Email}</div>
             </div>
             <div className="mb-3">
                 <label>Password:</label>
@@ -17,31 +17,31 @@ function ProfileContent({ profile }) {
             </div>
             <div className="mb-3">
                 <label>First Name:</label>
-                <div>{profile.firstName}</div>
+                <div>{profile.FirstName}</div>
             </div>
             <div className="mb-3">
                 <label>Last Name:</label>
-                <div>{profile.lastName}</div>
+                <div>{profile.LastName}</div>
             </div>
             <div className="mb-3">
                 <label>Role:</label>
-                <div>{profile.role}</div>
+                <div>{profile.Role}</div>
             </div>
             <div className="mb-3">
                 <label>Department:</label>
-                <div>{profile.department}</div>
+                <div>{profile.Department}</div>
             </div>
             <div className="mb-3">
                 <label>Courses:</label>
-                <div>{profile.courses}</div>
+                <div>{profile.Courses}</div>
             </div>
             <div className="mb-3">
                 <label>Contact:</label>
-                <div>{profile.contact}</div>
+                <div>{profile.Contact}</div>
             </div>
             <div className="mb-3">
                 <label>Interest Area:</label>
-                <div>{profile.interestArea}</div>
+                <div>{profile.InterestArea}</div>
             </div>
         </div>
     );
