@@ -1,4 +1,5 @@
 import React from 'react';
+import DeleteProgramButton from './DeleteProgramButton';
 
 function ProgramCard({ program }) {
     return (
@@ -8,6 +9,7 @@ function ProgramCard({ program }) {
                 <p className="card-text">Country: {program.Country}</p>
                 <p className="card-text">University: {program.University}</p>
             </div>
+            <DeleteProgramButton programId={program.ProgramId}/>
         </div>
     );
 }
