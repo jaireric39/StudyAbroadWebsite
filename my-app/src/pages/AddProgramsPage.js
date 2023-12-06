@@ -25,6 +25,7 @@ function MyForm() {
             window.location.href = '/programs';
         })
         .catch(error => console.error('Error:', error));
+        window.location.href='/programs'
     }
 
     return (
