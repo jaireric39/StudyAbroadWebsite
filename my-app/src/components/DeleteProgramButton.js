@@ -13,6 +13,7 @@ function DeleteProgramButton({ programId, onDelete }) {
             }
         })
         .catch(error => console.error('Error:', error));
+        window.location.href='/programs'
     };
 
     return (

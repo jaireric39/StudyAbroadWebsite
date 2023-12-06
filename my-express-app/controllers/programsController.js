@@ -51,12 +51,23 @@ exports.createProgram = (req, res) => {
 exports.deleteProgram = (req, res) => {
     const programId = req.params.id;
 
-    const query = 'DELETE FROM Program WHERE ProgramId = ?';
-    db.query(query, [programId], (error, results) => {
+    const prequery = 'DELETE FROM Enrollments WHERE ProgramId = ?';
+
+    db.query(prequery, [programId], (error, results) => {
         if (error) {
-            res.status(500).json({ status: "failure", reason: error.message });
+            console.log(error)
         } else {
-            res.status(200).json({ status: "success", message: "Program deleted successfully" });
+            console.log("success")
         }
+
+        const query = 'DELETE FROM Program WHERE ProgramId = ?';
+        db.query(query, [programId], (error, results) => {
+            if (error) {
+                res.status(500).json({ status: "failure", reason: error.message });
+            } else {
+                res.status(200).json({ status: "success", message: "Program deleted successfully" });
+            }
+        });
+
     });
 };
