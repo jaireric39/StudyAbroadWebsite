@@ -26,7 +26,9 @@ exports.getAllProfiles = (req, res) => {
 };
 
 exports.createProfile = (req, res) => {
-    const { last, first, role, dept, courses, contact, interest, email, pass } = req.body;
+    console.log("hitting endpoint");
+    const { email, password, lastName, firstName, role, department, courses, contact, interestArea } = req.body;
+
 
     db.query('SELECT MAX(UserId) FROM Profile', (error, results) =>  {
         if (error) {
@@ -36,9 +38,9 @@ exports.createProfile = (req, res) => {
 
         const uId = Object.values(results[0])[0] + 1;
 
-        const query = 'INSERT INTO Profile (UserId, LastName, FirstName, Role, Department, Courses, Contact, InterestArea, Email, Password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+        const query = 'INSERT INTO Profile (UserId, Email, Password, LastName, FirstName, Role, Department, Courses, Contact, InterestArea) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
         
-        db.query(query, [uId, 1, last, first, role, dept, courses, contact, interest, email, pass ], (error, results) => {
+        db.query(query, [uId, email, password, lastName, firstName, role, department, courses, contact, interestArea ], (error, results) => {
             if (error) {
                 res.status(500).json({ status: "failure", reason: error.message });
             } else {
@@ -47,3 +49,17 @@ exports.createProfile = (req, res) => {
         });
     });
 };
+
+// exports.updateProfile = (req, res) => {
+//     const userId = req.params.id;
+//     const { ProfileContent } = req.body;
+
+//     const query = 'UPDATE Profile SET ProfileContent = ?, LastEdited = CURRENT_TIMESTAMP WHERE BlogId = ?';
+//     db.query(query, [BlogContent, blogId], (error, results) => {
+//         if (error) {
+//             res.status(500).json({ status: "failure", reason: error.message });
+//         } else {
+//             res.status(200).json({ status: "success", message: "Blog updated successfully" });
+//         }
+//     });
+// };

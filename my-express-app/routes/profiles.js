@@ -4,5 +4,6 @@ const router = express.Router();
 
 router.get('/', profilesController.getAllProfiles);
 router.post('/', profilesController.createProfile);
+// router.put('/:id', profilesController.updateProfile);
 
 module.exports = router;

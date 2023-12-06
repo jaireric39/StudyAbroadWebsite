@@ -6,8 +6,8 @@ function CreateAccount() {
     const [formData, setFormData] = useState({
         email: '',
         password: '',
-        firstName: '',
         lastName: '',
+        firstName: '',
         role: '',
         department: '',
         courses: '',
@@ -15,10 +15,20 @@ function CreateAccount() {
         interestArea: '',
     });
 
+    // const handleChange = (event) => {
+    //     const { name, value } = event.target;
+    //     setFormData((prevData) => ({ ...prevData, [name]: value }));
+    // };
+
     const handleChange = (event) => {
         const { name, value } = event.target;
-        setFormData((prevData) => ({ ...prevData, [name]: value }));
+        setFormData((prevData) => {
+            console.log(`Updating ${name} to: ${value}`);
+            const updatedData = { ...prevData, [name]: value };
+            return updatedData;
+        });
     };
+    
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -67,17 +77,8 @@ function CreateAccount() {
                             onChange={handleChange}
                         />
                     </div>
+                    
                     <div className="mb-3 row">
-                        <div className="col-md-6">
-                            <label htmlFor="firstName" className="form-label">First Name</label>
-                            <input
-                                type="text"
-                                name="firstName"
-                                value={formData.firstName}
-                                onChange={handleChange}
-                                className="form-control"
-                            />
-                        </div>
                         <div className="col-md-6">
                             <label htmlFor="lastName" className="form-label">Last Name</label>
                             <input
@@ -88,6 +89,36 @@ function CreateAccount() {
                                 className="form-control"
                             />
                         </div>
+                        <div className="col-md-6">
+                            <label htmlFor="firstName" className="form-label">First Name</label>
+                            <input
+                                type="text"
+                                name="firstName"
+                                value={formData.firstName}
+                                onChange={handleChange}
+                                className="form-control"
+                            />
+                        </div>
+                        {/* <div className="col-md-6">
+                            <label htmlFor="last" className="form-label">Last Name</label>
+                            <input
+                                type="text"
+                                name="last"
+                                value={formData.lastName}
+                                onChange={handleChange}
+                                className="form-control"
+                            />
+                        </div>
+                        <div className="col-md-6">
+                            <label htmlFor="first" className="form-label">First Name</label>
+                            <input
+                                type="text"
+                                name="first"
+                                value={formData.firstName}
+                                onChange={handleChange}
+                                className="form-control"
+                            />
+                        </div> */}
                     </div>
                     <div className="mb-3">
                         <label htmlFor="role" className="form-label">Role</label>
