@@ -7,6 +7,7 @@ import BlogPage from './pages/BlogPage';
 import SingleBlogPage from './pages/SingleBlogPage';
 import AddProgramsPage from './pages/AddProgramsPage';
 import AddBlogPage from './pages/AddBlogPage';
+import SingleProfilePage from './pages/SingleProfilePage';
 import CreateProfilePage from './pages/CreateProfilePage';
 import LoginPage from './pages/Login';
 import AccountPage from './pages/Account';
@@ -24,6 +25,7 @@ function App() {
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/addblog" element={<AddBlogPage />} />
                 <Route path="/blog/:id" element={<SingleBlogPage />} />
+                <Route path="/profiles/:id" element={<SingleProfilePage />} />
                 <Route path="/account" element={<AccountPage/>} />
                 {/* add more routes as needed  */}
             </Routes>
