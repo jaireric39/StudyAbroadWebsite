@@ -15,15 +15,10 @@ function CreateAccount() {
         interestArea: '',
     });
 
-    // const handleChange = (event) => {
-    //     const { name, value } = event.target;
-    //     setFormData((prevData) => ({ ...prevData, [name]: value }));
-    // };
-
     const handleChange = (event) => {
         const { name, value } = event.target;
         setFormData((prevData) => {
-            console.log(`Updating ${name} to: ${value}`);
+            // console.log(`Updating ${name} to: ${value}`);
             const updatedData = { ...prevData, [name]: value };
             return updatedData;
         });

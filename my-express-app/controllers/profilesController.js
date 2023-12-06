@@ -63,3 +63,35 @@ exports.createProfile = (req, res) => {
 //         }
 //     });
 // };
+
+
+
+exports.updateProfile = (req, res) => {
+    const userId = req.params.id;
+    const {
+        email,
+        password,
+        lastName,
+        firstName,
+        role,
+        department,
+        courses,
+        contact,
+        interestArea,
+    } = req.body;
+
+    const query =
+        'UPDATE Profile SET Email=?, Password=?, LastName=?, FirstName=?, Role=?, Department=?, Courses=?, Contact=?, InterestArea=? WHERE UserId = ?';
+
+        db.query(
+            query,
+            [email, password, lastName, firstName, role, department, courses, contact, interestArea, userId],
+            (error, results) => {
+                if (error) {
+                    res.status(500).json({ status: 'failure', reason: error.message });
+                } else {
+                    res.status(200).json({ status: 'success', message: 'Profile updated successfully' });
+                }
+            }
+        );
+};

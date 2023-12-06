@@ -27,20 +27,56 @@ function MyAccount() {
         setEditedUserData((prevData) => ({ ...prevData, [name]: value }));
     };
 
-    const saveChanges = () => {
-        // save changes to your backend
-        // fetch(`/api/profiles/${id}`, {
-        //     method: 'PUT',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify({ ProfileContent: newContent })
-        // })
-        // .then(response => response.json())
-        // .then(data => {
-        //     setBlog({ ...profile, ProfileContent: newContent });
-        // })
-        // .catch(error => console.error('Error:', error));
+    // const saveChanges = () => {
+    //     // save changes to your backend
+    //     fetch(`/api/profiles/${userId}`, {
+    //         method: 'PUT',
+    //         headers: { 'Content-Type': 'application/json' },
+    //         body: JSON.stringify({ ProfileContent: newContent })
+    //     })
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         setBlog({ ...profile, ProfileContent: newContent });
+    //     })
+    //     .catch(error => console.error('Error:', error));
+    //     setIsEditing(false);
+    // };
+
+    // const saveChanges = (event) => {
+    //     event.preventDefault();
+
+    //     console.log('Submitting the following data:', formData);
+
+    //     fetch('/api/profiles/${userId}', {
+    //         method: 'PUT',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify(formData),
+    //     })
+    //         .then((response) => response.json())
+    //         .then((data) => console.log(data))
+    //         .catch((error) => console.error('Error:', error));
+    // };
+    const saveChanges = (event) => {
+        event.preventDefault();
+    
+        console.log('Submitting the following data:', editedUserData);
+    
+        fetch(`/api/profiles/${userData.userId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(editedUserData),
+        })
+            .then((response) => response.json())
+            .then((data) => console.log(data))
+            .catch((error) => console.error('Error:', error));
+    
         setIsEditing(false);
     };
+    
 
     return (
         <div>
