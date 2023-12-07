@@ -4,7 +4,7 @@
 - Latest version of Node.js
 - Install the following packages with the following command
 ```
-npm install express mysql2 cors dotenv react-router-dom
+npm install express mysql2 cors dotenv react-router-dom @fortawesome/free-solid-svg-icons @fortawesome/free-solid-svg-icons
 ```
 
 # How to run the application:
