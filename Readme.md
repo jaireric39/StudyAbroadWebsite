@@ -2,7 +2,7 @@
 
 # Requirements:
 - Latest version of Node.js
-- Install the following packages with the following command
+- Install packages with the following command
 ```
 npm install express mysql2 cors dotenv react-router-dom @fortawesome/free-solid-svg-icons @fortawesome/free-solid-svg-icons
 ```
