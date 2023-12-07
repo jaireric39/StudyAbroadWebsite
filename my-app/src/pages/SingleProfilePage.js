@@ -77,7 +77,7 @@ function SingleProfilePage() {
                                 <p><strong>Courses:</strong> {profile.Courses}</p>
                                 <p><strong>Contact:</strong> {profile.Contact}</p>
                                 <p><strong>Interest Area:</strong> {profile.InterestArea}</p>
-                                <button className="btn btn-secondary" onClick={toggleEditMode}>Edit Profile</button>
+                                {/* <button className="btn btn-secondary" onClick={toggleEditMode}>Edit Profile</button> */}
                             </div>
                         )}
                     </div>
